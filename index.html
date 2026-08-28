@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Scale of Preference & Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Weekly Scale of Preference</h1>
+        <p>Organize your income, set your priorities, and track your savings!</p>
+    </header>
+
+    <div class="card" id="authCard">
+        <h3>Save your budget across devices</h3>
+        <form id="authForm">
+            <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required>
+            <input type="password" id="authPassword" placeholder="Password (8+ characters)" autocomplete="current-password" minlength="8" required>
+            <button type="submit" id="authSubmit">Log In</button>
+            <button type="button" id="authToggle" class="secondary-btn">Create Account</button>
+        </form>
+        <p id="authMessage" role="status"></p>
+    </div>
+
+    <div class="card hidden" id="accountCard">
+        <span id="accountEmail"></span>
+        <button type="button" id="logoutButton" class="secondary-btn">Log Out</button>
+    </div>
+
+    <div class="card hidden" id="incomeCard">
+        <h3>Weekly Income</h3>
+        <form id="incomeForm">
+            <input type="number" id="incomeInput" min="0" step="0.01" placeholder="Income (GHS)" required>
+            <button type="submit">Save Income</button>
+        </form>
+    </div>
+
+    <!-- Financial Summary Dashboard -->
+    <div class="summary-grid">
+        <div class="stat-box">
+            <h3>Total Weekly Income</h3>
+            <p id="totalIncome">GHS 0.00</p>
+        </div>
+        <div class="stat-box">
+            <h3>Total Allocated</h3>
+            <p id="totalAllocated">GHS 0</p>
+        </div>
+        <div class="stat-box">
+            <h3>Projected Savings</h3>
+            <p id="projectedSavings">GHS 0</p>
+        </div>
+    </div>
+
+    <!-- Add Item Form -->
+    <div class="card">
+        <h3>Add Expense / Need (Scale of Preference)</h3>
+        <form id="itemForm">
+            <input type="text" id="itemName" placeholder="Item/Need (e.g., Food, Transport)" required>
+            <input type="number" id="itemCost" placeholder="Cost (GHS)" step="0.01" required>
+            <select id="itemPriority">
+                <option value="1">Priority 1 (Must Have)</option>
+                <option value="2">Priority 2 (Important)</option>
+                <option value="3">Priority 3 (Wants)</option>
+            </select>
+            <button type="submit">Add Item</button>
+        </form>
+    </div>
+
+    <!-- Preference List Table -->
+    <div class="card">
+        <h3>Your Ranked Needs</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item / Description</th>
+                        <th>Cost (GHS)</th>
+                        <th>Priority Level</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamic rows populate here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
